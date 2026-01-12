@@ -1,0 +1,273 @@
+* { 
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    margin: 0;
+    padding: 20px;
+    color: #222;
+}
+
+/* ================= HEADER ================= */
+.app-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    max-width: 1000px;
+    margin: auto auto 10px;
+    padding: 18px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.logo {
+    width: 70px;
+}
+
+.logo.small {
+    width: 50px;
+}
+
+.school-name {
+    font-weight: 600;
+    color: #004d99;
+}
+
+/* ================= MOVING TEXT ================= */
+.ticker {
+    max-width: 1000px;
+    margin: 0 auto 18px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+.ticker p {
+    display: inline-block;
+    padding-left: 100%;
+    font-weight: 600;
+    color: #004d99;
+    white-space: nowrap;
+    animation: tickerMove 18s linear infinite;
+}
+
+@keyframes tickerMove {
+    from { transform: translateX(0); }
+    to { transform: translateX(-100%); }
+}
+
+/* ================= CARD ================= */
+.container {
+    max-width: 1000px;
+    background: white;
+    padding: 30px;
+    margin: auto;
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+}
+
+/* ================= ANIMATIONS ================= */
+.fade-in {
+    animation: fadeIn 0.7s ease;
+}
+
+.scale-in {
+    animation: scaleIn 0.55s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ================= STUDENT INFO ROW ================= */
+.student-info-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.student-name-box {
+    flex: 1;
+}
+
+.student-photo-box {
+    width: 170px;
+    text-align: center;
+}
+
+/* ================= PHOTO UPLOAD ================= */
+.student-photo-box input[type="file"] {
+    font-size: 13px;
+    padding: 6px;
+}
+
+.photo-preview {
+    width: 80px;
+    height: 80px;
+    margin: 10px auto 0;
+    border-radius: 10%;
+    overflow: hidden;
+    border: 3px solid #004d99;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f4f8;
+    transition: transform 0.3s ease;
+}
+
+.photo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.photo-preview:hover {
+    transform: scale(1.05);
+}
+
+/* ================= TABLE ================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background: #e3e8ee;
+    padding: 12px;
+    font-weight: 600;
+}
+
+td {
+    padding: 10px;
+}
+
+th, td {
+    border-bottom: 1px solid #ccc;
+    text-align: center;
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #bbb;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #004d99;
+    box-shadow: 0 0 0 2px rgba(0,77,153,0.2);
+}
+
+/* ================= BUTTONS ================= */
+.btn-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-top: 25px;
+}
+
+button {
+    padding: 13px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+button.primary {
+    background: #004d99;
+    color: white;
+}
+
+button.primary:hover {
+    background: #003a73;
+}
+
+button.secondary {
+    background: #e9ecef;
+}
+
+button.secondary:hover {
+    background: #d6d9dd;
+}
+
+/* ================= RESULT ================= */
+.result-info {
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.summary {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+.final-gpa {
+    font-size: 36px;
+    text-align: center;
+    margin: 25px 0;
+    font-weight: bold;
+    color: #1b5e20;
+}
+
+.gpa {
+    font-size: 42px;
+    font-weight: bold;
+    color: #2e7d32;
+}
+
+/* ================= CGPA ================= */
+.cgpa-box {
+    text-align: center;
+    margin-top: 25px;
+}
+
+/* ================= UTILITY ================= */
+.hidden {
+    display: none;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 600px) {
+    .summary {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .app-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .student-info-row {
+        flex-direction: column;
+        align-items: center;
+    }
+}
